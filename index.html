@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Toko Online UMKM</title>
+<style>
+:root{
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --primary:#2563eb;
+  --primary-soft:#dbeafe;
+  --border:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;}
+
+/* Layout umum */
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* Header */
+header{
+  position:sticky;
+  top:0;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+}
+.logo{
+  font-weight:700;
+  font-size:20px;
+  color:var(--primary);
+}
+.nav-desktop{display:none;}
+.nav-desktop a{
+  margin:0 12px;
+  font-weight:500;
+}
+.search-bar{
+  display:none;
+  flex:1;
+  max-width:420px;
+  margin:0 16px;
+}
+.search-bar input{
+  width:100%;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+}
+.cart-btn{
+  background:none;
+  border:none;
+  position:relative;
+  cursor:pointer;
+}
+.cart-count{
+  position:absolute;
+  top:-6px; right:-6px;
+  background:var(--primary);
+  color:white;
+  font-size:11px;
+  width:18px;height:18px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.menu-btn{
+  background:none;border:none;cursor:pointer;
+}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;top:64px;left:0;right:0;bottom:0;
+  background:white;
+  transform:translateX(100%);
+  transition:.25s;
+  padding:16px;
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{
+  display:block;padding:12px 0;border-bottom:1px solid var(--border);
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg, #e0e7ff, #eef2ff);
+  padding:40px 0;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+}
+.hero-text h1{font-size:28px;margin:0 0 8px;}
+.hero-text p{color:var(--muted);}
+.hero-cta{
+  margin-top:16px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+.hero-image{
+  width:100%;height:220px;
+  background:#c7d2fe;
+  border-radius:16px;
+}
+
+/* Kategori */
+.section{margin:32px 0;}
+.section-title{margin-bottom:12px;}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.cat-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+
+/* Produk */
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.prod-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+}
+.prod-img{
+  width:100%;height:140px;
+  background:#e0e7ff;
+  border-radius:12px;
+}
+.prod-info{margin-top:8px;}
+.prod-price{color:var(--primary);font-weight:700;}
+.add-cart{
+  margin-top:8px;
+  width:100%;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:1px solid var(--primary);
+  border-radius:10px;
+  padding:8px 0;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* Footer */
+footer{
+  background:white;
+  border-top:1px solid var(--border);
+  padding:24px 0;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+.footer-col h4{margin:0 0 8px;}
+.footer-col a{display:block;margin:4px 0;color:var(--muted);} 
+
+/* Responsive */
+@media (min-width:768px){
+  .nav-desktop{display:flex;}
+  .menu-btn{display:none;}
+  .search-bar{display:block;}
+  .hero-grid{grid-template-columns:1.2fr .8fr;align-items:center;}
+  .hero-text h1{font-size:36px;}
+  .cat-grid{grid-template-columns:repeat(4,1fr);} 
+  .prod-grid{grid-template-columns:repeat(4,1fr);} 
+  .footer-grid{grid-template-columns:repeat(3,1fr);} 
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="logo">UMKM Mart</div>
+    <nav class="nav-desktop">
+      <a href="#home">Home</a>
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Cari produk..." />
+    </div>
+    <button class="cart-btn" aria-label="Keranjang">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#produk">Produk</a>
+  <a href="#tentang">Tentang</a>
+  <a href="#kontak">Kontak</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Produk UMKM Berkualitas</h1>
+      <p>Dukung usaha lokal dengan belanja produk terbaik dari UMKM di sekitar Anda.</p>
+      <button class="hero-cta" onclick="scrollToProduk()">Belanja Sekarang</button>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+</section>
+
+<section class="section container" id="kategori">
+  <h2 class="section-title">Kategori</h2>
+  <div class="cat-grid">
+    <div class="cat-card">Makanan</div>
+    <div class="cat-card">Minuman</div>
+    <div class="cat-card">Fashion</div>
+    <div class="cat-card">Lainnya</div>
+  </div>
+</section>
+
+<section class="section container" id="produk">
+  <h2 class="section-title">Produk Unggulan</h2>
+  <div class="prod-grid" id="produkGrid"></div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h4>UMKM Mart</h4>
+      <p>Platform digital untuk mendukung UMKM Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <a href="#home">Home</a>
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <p>WhatsApp: 0812-xxxx-xxxx</p>
+      <p>Instagram: @umkmmart</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', ()=>{
+  mobileMenu.classList.toggle('open');
+});
+
+const produk = [
+  {nama:'Keripik Pisang', harga:25000},
+  {nama:'Kopi Bubuk', harga:35000},
+  {nama:'Kaos Lokal', harga:75000},
+  {nama:'Madu Asli', harga:90000},
+  {nama:'Brownies', harga:40000},
+  {nama:'Tas Rajut', harga:120000},
+  {nama:'Sambal Kemasan', harga:20000},
+  {nama:'Batik Mini', harga:150000},
+];
+
+const grid = document.getElementById('produkGrid');
+let cart = 0;
+
+produk.forEach(item=>{
+  const card = document.createElement('div');
+  card.className = 'prod-card';
+  card.innerHTML = `
+    <div class="prod-img"></div>
+    <div class="prod-info">
+      <div>${item.nama}</div>
+      <div class="prod-price">Rp ${item.harga.toLocaleString('id-ID')}</div>
+      <button class="add-cart">Tambah ke Keranjang</button>
+    </div>
+  `;
+  card.querySelector('button').addEventListener('click',()=>{
+    cart++;
+    document.getElementById('cartCount').innerText = cart;
+  });
+  grid.appendChild(card);
+});
+
+function scrollToProduk(){
+  document.getElementById('produk').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
